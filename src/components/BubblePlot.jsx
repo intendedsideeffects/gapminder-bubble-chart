@@ -2,18 +2,72 @@ import * as d3 from "d3";
 import { AxisBottom } from "./AxisBottom";
 import { AxisLeft } from "./AxisLeft";
 
-const MARGIN = {
-  top: 30,
-  right: 40,
-  bottom: 80,
-  left: 80,
-};
-
 const CONTINENTS = ["Africa", "Asia", "Europe", "Americas", "Oceania"];
 
 const COLORS = ["#ff0080", "#252525", "#577e91", "#c29b70", "#96938f"];
 
-export const BubblePlot = ({ data, width, height }) => {
+const colorScale = d3.scaleOrdinal().domain(CONTINENTS).range(COLORS);
+
+const POPULATIONS = [
+  { value: 1000000000, label: "1B" },
+  { value: 100000000, label: "100M" },
+  { value: 10000000, label: "10M" },
+];
+
+function PopulationLegend({ sizeScale }) {
+  const baseline = 70;
+  const center = 38;
+
+  return (
+    <div className="size-legend">
+      <span>Population</span>
+
+      <svg viewBox="0 0 135 76">
+        {POPULATIONS.map(({ value, label }) => {
+          const radius = sizeScale(value);
+          const top = baseline - radius * 2;
+
+          return (
+            <g key={value}>
+              <circle
+                cx={center}
+                cy={baseline - radius}
+                r={radius}
+                fill="none"
+                stroke="#77736f"
+                strokeWidth={0.6}
+              />
+
+              <line
+                x1={center}
+                x2={85}
+                y1={top}
+                y2={top}
+                stroke="#77736f"
+                strokeWidth={0.5}
+              />
+
+              <text
+                x={91}
+                y={top}
+                dominantBaseline="middle"
+                className="tick-label"
+              >
+                {label}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+function Chart({ data, width, height, mobile = false }) {
+  const MARGIN = mobile
+    ? { top: 20, right: 18, bottom: 52, left: 44 }
+    : { top: 24, right: 36, bottom: 64, left: 64 };
+
   const boundsWidth = width - MARGIN.left - MARGIN.right;
   const boundsHeight = height - MARGIN.top - MARGIN.bottom;
 
@@ -32,32 +86,39 @@ export const BubblePlot = ({ data, width, height }) => {
   const sizeScale = d3
     .scaleSqrt()
     .domain([0, d3.max(data, (d) => d.pop)])
-    .range([0, 35]);
-
-  const colorScale = d3.scaleOrdinal().domain(CONTINENTS).range(COLORS);
+    .range([0, mobile ? 20 : 35]);
 
   const sortedData = [...data].sort((a, b) => b.pop - a.pop);
 
   return (
-    <div className="bubble-plot">
-      <div className="legend">
-        {CONTINENTS.map((continent) => (
-          <div className="legend-item" key={continent}>
-            <span
-              className="legend-dot"
-              style={{ backgroundColor: colorScale(continent) }}
-            />
-            {continent}
-          </div>
-        ))}
+    <div className={mobile ? "chart-mobile" : "chart-desktop"}>
+      <div className="chart-legends">
+        <div className="legend">
+          {CONTINENTS.map((continent) => (
+            <div className="legend-item" key={continent}>
+              <span
+                className="legend-dot"
+                style={{
+                  backgroundColor: colorScale(continent),
+                }}
+              />
+              {continent}
+            </div>
+          ))}
+        </div>
       </div>
 
-      <svg viewBox={`0 0 ${width} ${height}`}>
+      <svg
+        className="chart-svg"
+        viewBox={`0 0 ${width} ${height}`}
+        role="img"
+        aria-label="GDP per capita and life expectancy by country"
+      >
         <g transform={`translate(${MARGIN.left}, ${MARGIN.top})`}>
           <g transform={`translate(0, ${boundsHeight})`}>
             <AxisBottom
               xScale={xScale}
-              pixelsPerTick={100}
+              pixelsPerTick={mobile ? 85 : 100}
               boundsHeight={boundsHeight}
               label="GDP per capita ($)"
             />
@@ -79,36 +140,24 @@ export const BubblePlot = ({ data, width, height }) => {
               fill={colorScale(d.continent)}
               fillOpacity={0.65}
               stroke={colorScale(d.continent)}
-              strokeWidth={0.7}
+              strokeWidth={0.5}
             />
           ))}
         </g>
       </svg>
-
-      <div className="size-legend">
-        <svg width={230} height={95} viewBox="0 0 230 95">
-          {[10000000, 100000000, 1000000000].map((pop, i) => (
-            <g key={pop}>
-              <circle
-                cx={[25, 85, 175][i]}
-                cy={70 - sizeScale(pop)}
-                r={sizeScale(pop)}
-                fill="none"
-                stroke="#777"
-              />
-              <text
-                x={[25, 85, 175][i]}
-                y={87}
-                textAnchor="middle"
-                className="tick-label"
-              >
-                {d3.format(".0s")(pop)}
-              </text>
-            </g>
-          ))}
-        </svg>
-        <span>Population</span>
+      <div className="population-overlay">
+        <PopulationLegend sizeScale={sizeScale} />
       </div>
+    </div>
+  );
+}
+
+export const BubblePlot = ({ data, width, height }) => {
+  return (
+    <div className="bubble-plot">
+      <Chart data={data} width={width} height={height} />
+
+      <Chart data={data} width={360} height={390} mobile />
     </div>
   );
 };

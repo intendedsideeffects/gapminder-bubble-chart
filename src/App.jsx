@@ -16,7 +16,7 @@ export default function App() {
         </div>
       </header>
 
-      <BubblePlot data={data} width={904} height={500} />
+      <BubblePlot data={data} width={1100} height={540} />
 
       <footer>Source: Gapminder</footer>
     </main>
