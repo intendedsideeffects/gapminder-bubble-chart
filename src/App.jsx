@@ -8,7 +8,7 @@ export default function App() {
       <header>
         <div className="eyebrow">D3 loves React</div>
 
-        <h1>The geography of a long life</h1>
+        <h1>Wealth and health</h1>
 
         <div className="subtitle">
           <span>GDP per capita and life expectancy</span>
