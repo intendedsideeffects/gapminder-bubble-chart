@@ -11,7 +11,7 @@ const MARGIN = {
 
 const CONTINENTS = ["Africa", "Asia", "Europe", "Americas", "Oceania"];
 
-const COLORS = ["#d68a36", "#ff0080", "#527f94", "#408c78", "#8064a2"];
+const COLORS = ["#ff0080", "#252525", "#577e91", "#c29b70", "#96938f"];
 
 export const BubblePlot = ({ data, width, height }) => {
   const boundsWidth = width - MARGIN.left - MARGIN.right;

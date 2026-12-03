@@ -6,23 +6,19 @@ export default function App() {
   return (
     <main>
       <header>
-        <div className="eyebrow">GLOBAL DEVELOPMENT / GAPMINDER</div>
+        <div className="eyebrow">D3 loves React</div>
 
-        <h1>
-          The geography of a long life<span>.</span>
-        </h1>
+        <h1>The geography of a long life</h1>
 
-        <p className="subtitle">
-          Income, population and life expectancy across the world.
-        </p>
+        <div className="subtitle">
+          <span>GDP per capita and life expectancy</span>
+          <span>{data.length} countries / Gapminder</span>
+        </div>
       </header>
 
-      <BubblePlot data={data} width={1000} height={540} />
+      <BubblePlot data={data} width={904} height={500} />
 
-      <footer>
-        <span>Source: Gapminder</span>
-        <span>Built with D3 and React</span>
-      </footer>
+      <footer>Source: Gapminder</footer>
     </main>
   );
 }
