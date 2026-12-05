@@ -6,13 +6,16 @@ export default function App() {
   return (
     <main>
       <header>
-        <div className="eyebrow">D3 loves React</div>
+        <div className="eyebrow">Health & Economics</div>
 
-        <h1>Wealth and health</h1>
+        <h1>The limits of wealth</h1>
 
         <div className="subtitle">
-          <span>GDP per capita and life expectancy</span>
-          <span>{data.length} countries / Gapminder</span>
+          <span>
+            Life expectancy in Cuba and the US is around 78 years. Yet GDP per
+            capita in the US is almost five times higher.
+          </span>
+          <span>{data.length} countries / 2007</span>
         </div>
       </header>
 

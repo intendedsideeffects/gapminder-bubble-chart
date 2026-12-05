@@ -62,6 +62,44 @@ function PopulationLegend({ sizeScale }) {
     </div>
   );
 }
+function Annotation({ country, data, xScale, yScale, sizeScale, dx, dy }) {
+  const point = data.find((d) => d.country === country);
+
+  if (!point) return null;
+
+  const x = xScale(point.gdpPercap);
+  const y = yScale(point.lifeExp);
+  const radius = sizeScale(point.pop);
+
+  const distance = Math.hypot(dx, dy);
+
+  const startX = x + (dx / distance) * (radius + 3);
+  const startY = y + (dy / distance) * (radius + 3);
+
+  return (
+    <g className="annotation">
+      <line
+        x1={startX}
+        y1={startY}
+        x2={x + dx}
+        y2={y + dy}
+        stroke="#77736f"
+        strokeWidth={0.7}
+      />
+
+      <text
+        x={x + dx}
+        y={y + dy + (dy > 0 ? 14 : -5)}
+        textAnchor="middle"
+        fontSize={11}
+        fontWeight={500}
+        fill="#151515"
+      >
+        {country}
+      </text>
+    </g>
+  );
+}
 
 function Chart({ data, width, height, mobile = false }) {
   const MARGIN = mobile
@@ -143,6 +181,25 @@ function Chart({ data, width, height, mobile = false }) {
               strokeWidth={0.5}
             />
           ))}
+          <Annotation
+            country="Cuba"
+            data={data}
+            xScale={xScale}
+            yScale={yScale}
+            sizeScale={sizeScale}
+            dx={0}
+            dy={-25}
+          />
+
+          <Annotation
+            country="United States"
+            data={data}
+            xScale={xScale}
+            yScale={yScale}
+            sizeScale={sizeScale}
+            dx={0}
+            dy={mobile ? 22 : 36}
+          />
         </g>
       </svg>
       <div className="population-overlay">
